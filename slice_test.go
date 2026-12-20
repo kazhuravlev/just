@@ -1553,10 +1553,7 @@ func TestSlice2Chan(t *testing.T) {
 		in := []int{10, 20, 30}
 		capacity := 1
 		ch := just.Slice2Chan(in, capacity)
-		time.Sleep(100 * time.Microsecond)
-
-		// NOTE(zhuravlev): floating tests
-		require.Equal(t, capacity, len(ch))
+		require.Eventually(t, func() bool { return len(ch) == capacity }, time.Second, time.Millisecond)
 
 		res := just.ChanReadN(ch, capacity)
 		require.Equal(t, []int{10}, res)
@@ -1566,10 +1563,7 @@ func TestSlice2Chan(t *testing.T) {
 		in := []int{10, 20, 30}
 		capacity := 100
 		ch := just.Slice2Chan(in, capacity)
-		time.Sleep(100 * time.Microsecond)
-
-		// NOTE(zhuravlev): floating tests
-		require.Equal(t, len(in), len(ch))
+		require.Eventually(t, func() bool { return len(ch) == len(in) }, time.Second, time.Millisecond)
 		require.Equal(t, capacity, cap(ch))
 
 		res := just.ChanReadN(ch, len(in))
